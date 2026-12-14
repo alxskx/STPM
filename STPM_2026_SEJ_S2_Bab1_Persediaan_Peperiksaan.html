@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STPM 2026 Sejarah Sem 2 (940/2) — Bab 1: Transformasi Masyarakat</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --success: #047857;
+      --success-bg: #d1fae5;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --nav-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-light: #1e3a5f;
+      --accent: #fbbf24;
+      --accent-bg: #451a03;
+      --success: #34d399;
+      --success-bg: #064e3b;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .topbar-title {
+      min-width: 0;
+    }
+    .topbar-title .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    .pill.warn {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .pill.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .topbar h1 {
+      font-size: 15px;
+      margin: 3px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-btn {
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 28px);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Accordions */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+    .card h3 {
+      font-size: 15px;
+      margin: 12px 0 6px;
+    }
+    .card p { margin: 6px 0; }
+    .card ul, .card ol {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .card li { margin-bottom: 5px; }
+
+    /* Search box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      min-width: 32px;
+      min-height: 32px;
+    }
+
+    /* Collapsible Details */
+    details.topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.topic summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+    }
+    details.topic summary::-webkit-details-marker { display: none; }
+    details.topic summary::after {
+      content: "▾";
+      font-size: 16px;
+      color: var(--muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    details.topic[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    details.topic[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .topic-body {
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .callout.warn {
+      border-left-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .callout.ok {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 320px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .btn.primary { color: #0f172a; }
+    .btn.ok {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn.sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Flashcard */
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      min-height: 220px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      user-select: none;
+      margin: 12px 0;
+    }
+    .fc-side {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .fc-text {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .fc-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Quiz & Mock Exam */
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      min-height: 46px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: block;
+    }
+    .mcq-opt.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .mcq-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    textarea.answer-box {
+      width: 100%;
+      min-height: 96px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+    .scheme-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .scheme-box.open { display: block; }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .timer-clock {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .subtab {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .subtab.active { color: #0f172a; }
+
+    /* Bottom Navigation (Thumb-friendly) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 60;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <div class="badge-row">
+        <span class="pill">STPM 940/2</span>
+        <span class="pill warn">Kohort 2026</span>
+        <span class="pill ok">Bab 1</span>
+      </div>
+      <h1>Transformasi Masyarakat (500–2000)</h1>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Tukar Tema">🌙</button>
+  </header>
+
+  <main class="main">
+
+    <!-- ==================== TAB 1: NOTA PADAT ==================== -->
+    <section id="tab-notes" class="tab-panel active">
+      <div class="card">
+        <h2>Peta Bab 1: Transformasi Masyarakat</h2>
+        <p class="muted">Sumber utama: <em>Masterclass Sasbadi STPM Sem 2 Sejarah Islam (Pemurnian Kurikulum Mulai 2025 / Kohort 2026)</em> + pelengkap silibus MPM untuk soalan lazim STPM.</p>
+        <div class="btn-row">
+          <button class="btn sm" onclick="toggleAllTopics(true)">Buka Semua</button>
+          <button class="btn sm" onclick="toggleAllTopics(false)">Tutup Semua</button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="noteSearch" class="search-input" placeholder="Cari kata kunci (cth: Jahiliah, Assabiyyah, Aus, Quraizah, al-Ayyam)..." />
+        <button class="search-clear" id="clearSearch" aria-label="Padam carian">✕</button>
+      </div>
+
+      <details class="topic" open data-keywords="definisi masyarakat manusia jahiliah al-insan al-alusi saba marib">
+        <summary>1.1 Definisi Masyarakat &amp; Masyarakat Jahiliah <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Masyarakat (Kamus Dewan):</strong> Kumpulan manusia yang hidup bersama di sesuatu tempat dengan aturan dan cara tertentu. Manusia juga digelar <em>al-insan</em> (Arab), <em>homo sapiens</em> (Latin), <em>human being</em> (Inggeris), dan <em>al-hayawan al-natiq</em> (makhluk berfikir &amp; berkata-kata).</li>
+            <li><strong>Bentuk masyarakat:</strong> Moden, primitif, kota, dan desa.</li>
+            <li><strong>Etimologi Jahiliah:</strong> Kata akar <em>jahila</em> (<em>jahlan</em> / <em>jahalatan</em>) — tidak berilmu, tidak mengetahui, bodoh, bersikap kasar.</li>
+            <li><strong>Pandangan Ulama (al-Alusi):</strong> Jahiliah bermaksud tidak mengikut petunjuk ilmu &amp; kebenaran serta menggunakan hawa nafsu sebagai pedoman; bukan jahil ilmu duniawi semata-mata, tetapi <strong>jahil agama dan akhlak</strong>.</li>
+            <li><strong>Dalil al-Quran:</strong> Surah al-Maidah (5:50) tentang hukum Jahiliah; Surah al-Fath (48:26) tentang kesombongan Jahiliah.</li>
+            <li><strong>3 Takrifan Masyarakat Jahiliah:</strong> (1) Tiada nabi dan kitab suci sebagai petunjuk, (2) Kebanyakan buta huruf (tidak tahu membaca/menulis), (3) Tiada peradaban, tidak berakhlak, angkuh dan bongkak.</li>
+            <li><strong>Tempoh Zaman Jahiliah:</strong>
+              <ul>
+                <li>Pendapat 1: <strong>150 tahun</strong> (1½ abad) sebelum kelahiran Nabi Muhammad SAW.</li>
+                <li>Pendapat 2: <strong>3 abad (300M – 610M)</strong> selepas keruntuhan Kerajaan Saba' peringkat ketiga / Empangan Ma'rib hingga turun wahyu al-Quran.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="ciri sosial badwi hadari kabilah sheikh assabiyyah bakr taghlib wanita hamba">
+        <summary>1.2 Ciri Sosial Masyarakat Arab Jahiliah (Badwi vs Hadari) <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Asal istilah Arab:</strong> Daripada bahasa Hebrew <em>Arbaha/Erbaha</em> (tanah tandus) dan <em>abhar</em> (berpindah-randah).</li>
+            <li><strong>Ibnu Khaldun:</strong> Mereka sentiasa membawa senjata di padang pasir — melambangkan sifat keberanian mempertahankan diri.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Aspek</th><th>Masyarakat Badwi</th><th>Masyarakat Hadari</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Penempatan</strong></td><td>Pedalaman / perkhemahan (tidak tetap — mencari air &amp; wadi/oasis).</td><td>Kota / bandar (Arab Selatan: Yaman, Hadramaut; Arab Tengah: Makkah, Madinah, Najd).</td></tr>
+                <tr><td><strong>Kediaman</strong></td><td>Khemah daripada kulit binatang &amp; kayu.</td><td>Rumah tetap di kawasan bandar.</td></tr>
+                <tr><td><strong>Ekonomi</strong></td><td>Ternakan binatang sebagai sumber utama.</td><td>Pertanian, perniagaan, pertukangan. Pusat: <strong>Makkah</strong> (perdagangan), <strong>Yaman</strong> (pelabuhan bebas), <strong>Taif</strong> (pertukangan), <strong>Madinah</strong> (pertanian).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Struktur Kabilah:</strong> Keluarga → <em>Lhai</em> (gabungan khemah) → <em>Kaum (Qaum)</em> → <em>Kabilah</em>. Diketuai seorang <strong>Sheikh</strong>.</li>
+            <li><strong>Semangat Assabiyyah:</strong> Ikatan kesetiaan membuta tuli terhadap kabilah sendiri; mencetuskan dendam, rompakan, dan perang berpanjangan (cth: <strong>Perang Suku Bakr vs Suku Taghlib selama 40 tahun</strong> berpunca daripada seekor unta).</li>
+            <li><strong>Kedudukan Wanita &amp; Hamba:</strong> Wanita dianggap membawa sial hingga sanggup <strong>menanam anak perempuan hidup-hidup</strong>; hamba dipandang hina dan berstatus rendah.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="agama kepercayaan wathani majusi hanif yahudi nasrani animisme berhala hubal latta uzza manat">
+        <summary>1.3 Agama &amp; Kepercayaan Arab Jahiliah <span class="pill warn">Tambahan Silibus STPM</span></summary>
+        <div class="topic-body">
+          <div class="callout warn"><strong>Nota Peperiksaan:</strong> Bab 1 buku teks ringkas memfokuskan ciri sosial. Namun soalan STPM Sejarah Sem 2 kerap menguji aspek <strong>Agama &amp; Kepercayaan</strong> sebagai huraian ciri masyarakat Jahiliah.</div>
+          <ul>
+            <li><strong>Agama Wathani (Berhala):</strong> Paling dominan (±<strong>360 berhala</strong> di sekeliling Kaabah). Berhala terkenal: <em>al-Latta, al-Uzza, al-Manat, Hubal</em>. Dibawa dari Syam oleh <strong>Amru bin Amir bin Luhai</strong>.</li>
+            <li><strong>Agama Majusi:</strong> Dari Parsi; menyembah api/matahari, percaya dua tuhan (cahaya &amp; gelap), menghalalkan perkahwinan sesama keluarga terdekat.</li>
+            <li><strong>Agama Hanif (Hunafa'):</strong> Ajaran tauhid asal Nabi Ibrahim AS &amp; Nabi Ismail AS; menolak berhala, arak, judi (cth: Waraqah bin Naufal).</li>
+            <li><strong>Agama Yahudi &amp; Nasrani:</strong> Agama samawi (Taurat &amp; Injil) yang telah diselewengkan; Yahudi tertumpu di Yathrib/Madinah, Nasrani di utara (Ghassan &amp; Hirah).</li>
+            <li><strong>Animisme &amp; Khurafat:</strong> Memuja pokok/batu/gua, menilik nasib menggunakan anak panah (<em>al-Azlam</em>), dan mempercayai burung sial.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="makkah quraisy qusay bin kilab bani hasyim umayyah makhzum adi taym">
+        <summary>1.4 Masyarakat Makkah &amp; Kaum Quraisy Sebelum Islam <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Sejarah Makkah:</strong> Nama asal <em>Makoraba</em> → <em>Bakak &amp; Makkah</em>. Didiami sejak 2400 tahun dahulu oleh puak <strong>Amaliqah</strong>, diikuti <strong>Jurhum</strong> (zaman Nabi Ibrahim AS &amp; Ismail AS membina asas Kaabah — Surah al-Baqarah: 127), kemudian <strong>Bani Khuzaah</strong> (3 kurun), dan awal abad ke-5M oleh <strong>Kaum Quraisy</strong> pimpinan <strong>Qusay bin Kilab (Iqlab)</strong>.</li>
+            <li><strong>Kepentingan Makkah:</strong> Pusat ibadat (Kaabah), pusat perdagangan &amp; kebudayaan, bebas daripada kuasa asing (Byzantine &amp; Parsi gagal menguasainya).</li>
+            <li><strong>Asal Quraisy:</strong> Keturunan <em>Adnaniyyah</em> (Arab Utara). Keluarga terawal tiba ialah <em>al-Nadr bin Khuzaimah</em> (Bani al-Nadr). Perkataan Quraisy bermaksud <strong>"penyatuan"</strong> (kejayaan Qusay menyatupadukan mereka ±100 tahun sebelum kelahiran Nabi SAW).</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Puak Quraisy Masyhur</th><th>Tokoh Terkenal</th></tr></thead>
+              <tbody>
+                <tr><td>Bani Hasyim</td><td>Nabi Muhammad SAW</td></tr>
+                <tr><td>Bani Umayyah</td><td>Mu'awiyah bin Abu Sufian</td></tr>
+                <tr><td>Bani Yaqzah (Bani Makhzum)</td><td>Khalid bin al-Walid</td></tr>
+                <tr><td>Bani Taym</td><td>Abu Bakar as-Siddiq</td></tr>
+                <tr><td>Bani 'Adi</td><td>Umar al-Khattab</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="madinah yathrib aus khazraj buath yahudi qainuqa nadhir quraizah sistem sosial">
+        <summary>1.5 Masyarakat Madinah, Aus &amp; Khazraj, Yahudi &amp; Sistem Sosial <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Madinah (Yathrib):</strong> Nama diambil sempena pemimpin Amaliq, Yathrib. Strategik di pertengahan jalan perdagangan <strong>Syam (utara) – Makkah (selatan)</strong>; tanah wadi subur seluas ±32 km².</li>
+            <li><strong>Kaum Aus &amp; Khazraj (Bani Qailah):</strong> Berasal dari selatan Tanah Arab (Yaman), berhijrah akibat pecahnya Empangan Ma'rib. Penganut <em>Wathani</em>, tetapi memahami sedikit soal ketuhanan dan berita kedatangan Rasul akhir zaman melalui pergaulan dengan Yahudi.</li>
+            <li><strong>Perang Bu'ath (619M):</strong> Tercetus akibat strategi Yahudi melaga-lagakan Aus dan Khazraj. Aus (dibantu Bani Nadhir &amp; Bani Quraizah) menewaskan Khazraj, menyebabkan Arab Madinah berpecah dan Yahudi kembali berkuasa.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Suku Yahudi Utama</th><th>Kawasan</th><th>Ekonomi &amp; Peranan</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bani Qainuqa</strong></td><td>Barat daya (Wadi Buthan)</td><td>Perdagangan &amp; pertukangan (enggan bertani); 700 tentera; memihak kepada <strong>Khazraj</strong>.</td></tr>
+                <tr><td><strong>Bani Nadhir</strong></td><td>Bukit al-Nadir</td><td>Pertukangan, pertanian &amp; perdagangan; memihak kepada <strong>Aus</strong>.</td></tr>
+                <tr><td><strong>Bani Quraizah (Darih)</strong></td><td>Selatan (Wadi Mahzur)</td><td>Pertanian (kehidupan mewah, senjata &amp; tentera cukup); bersama Nadhir membantu <strong>Aus</strong> dalam Perang Bu'ath.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Perbandingan Sistem Sosial Makkah vs Madinah:</strong> Kedua-duanya berpuak-puak &amp; bersemangat <em>assabiyyah</em> (Makkah: Perang al-Fijar; Madinah: Perang Bu'ath). Namun <strong>Makkah</strong> ialah masyarakat peniaga (monopoli Quraisy, individualistik spt Abu Lahab &amp; Abu Jahal -> punca tentangan dakwah), manakala <strong>Madinah</strong> majmuk (pelbagai keturunan/agama) dan insaf selepas Perang Bu'ath -> menerima dakwah Nabi SAW untuk menyatupadukan bangsa Arab.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="konsep ummah makkah rahsia terang penentangan quraisy habsyah umar pemulauan">
+        <summary>1.6 Konsep Ummah &amp; Pembinaan Ummah Pertama di Makkah <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Konsep Ummah:</strong> Komuniti global umat Islam yang disatukan oleh <strong>akidah dan keimanan</strong>, bukan bangsa, warna kulit atau sempadan geografi. Disebut <strong>40 kali</strong> dalam al-Quran.</li>
+            <li><strong>Dakwah Rahsia (3 tahun):</strong> Menyeru keluarga/sahabat karib. Pemeluk awal (menurut Ibnu Ishaq): <strong>Siti Khadijah r.a.</strong> (pertama), <strong>Ali bin Abi Talib</strong> (kanak-kanak, 10 tahun), <strong>Abu Bakar as-Siddiq</strong> (lelaki dewasa). Bila mencecah 30 orang, markas usrah dipindahkan ke <strong>Rumah al-Arqam bin Abi al-Arqam</strong> di Bukit Safa.</li>
+            <li><strong>Dakwah Terang-terangan:</strong> Turun Surah al-Hijr (15:94); Nabi SAW berucap di <strong>Bukit Safa</strong>; ditentang keras oleh Abu Lahab (turun Surah al-Masad: 1).</li>
+            <li><strong>Penentangan &amp; Penyiksaan:</strong> Pemulauan terhadap Bani Hasyim &amp; Bani Abd. Muttalib selama <strong>3 tahun</strong>; hijrah sahabat ke <strong>Habsyah</strong> (dilindungi Raja Habsyah); pengislaman <strong>Hamzah bin Abdul Muttalib</strong> &amp; <strong>Umar al-Khattab</strong> menguatkan Islam.</li>
+            <li><strong>4 Sebab Penentangan Quraisy:</strong>
+              <ol>
+                <li><strong>Mengekalkan kuasa &amp; pengaruh</strong> (bimbang kepimpinan kekal di tangan Bani Hasyim).</li>
+                <li><strong>Takut hari pembalasan</strong> (dosa zina, arak, riba).</li>
+                <li><strong>Persamaan taraf dalam Islam</strong> (bertentangan dengan sistem tuan-hamba jahiliah).</li>
+                <li><strong>Mempertahankan pusaka nenek moyang</strong> &amp; ekonomi pembuatan/penjualan patung berhala.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="aqabah hijrah muhajirin ansar munafik ciri ummah piagam madinah wasatiyyah ukhuwwah jihad">
+        <summary>1.7 Pembinaan Ummah di Madinah &amp; 7 Ciri Ummah <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Permulaan di Madinah:</strong> Tahun ke-11 kenabian, Nabi SAW bertemu 6 pemuda Khazraj di <em>al-'Aqabah</em>.</li>
+            <li><strong>Perjanjian Aqabah Pertama:</strong> 12 orang Ansar (10 Khazraj + 2 Aus); Nabi mengutus <strong>Mus'ab bin 'Umair</strong> mengajar al-Quran.</li>
+            <li><strong>Perjanjian Aqabah Kedua:</strong> 73 orang (perjanjian peperangan); pelantikan <strong>12 naqib</strong> (9 Khazraj + 3 Aus).</li>
+            <li><strong>Hijrah ke Madinah:</strong> <strong>16 Julai 622M</strong>; Quraisy bermesyuarat di rumah Ubay bin Kilab untuk membunuh Nabi SAW; Nabi &amp; Abu Bakar berlindung di <strong>Gua Thur</strong>, dipandu <strong>Abdullah bin Uraiqit</strong>; tiba di <strong>Quba'</strong> pada <strong>Isnin, 12 Rabiulawal 1H</strong> (menandakan berakhirnya zaman Makkah).</li>
+            <li><strong>Penyatuan Ummah &amp; Golongan Munafik:</strong> Nabi SAW mempersaudarakan <strong>Muhajirin</strong> (pendatang Makkah) &amp; <strong>Ansar</strong> (Aus &amp; Khazraj), serta menyatukan bukan Islam melalui Piagam Madinah. Namun wujud golongan <strong>Munafik</strong> pimpinan <strong>Abdullah bin Ubay bin Salul</strong> (rakan Bani Qainuqa', menarik diri di Perang Uhud, memihak Yahudi di Perang Khandak, memfitnah Saidatina Aisyah r.a.).</li>
+          </ul>
+          <h3>7 Ciri-Ciri Ummah Generasi Pertama:</h3>
+          <ol>
+            <li><strong>Beribadah &amp; menyembah Allah SWT:</strong> Membina masjid (tempat ibadah, perhimpunan ilmu, kediaman <em>ahli Suffah</em>).</li>
+            <li><strong>Berilmu:</strong> Dakwah berteraskan ilmu (Rumah al-Arqam, utus Mus'ab bin Umair), bukan mata pedang.</li>
+            <li><strong>Wasatiyyah:</strong> Sederhana &amp; adil, seimbang rohani dan jasmani (tidak ekstrem).</li>
+            <li><strong>Ukhuwwah Islamiyyah:</strong> Bersaudara (Surah al-Hujurat: 10); terbukti ketika kepungan ekonomi 3 tahun di Makkah.</li>
+            <li><strong>Bersatu padu &amp; menghormati agama lain:</strong> Menerusi <strong>Piagam Madinah (Sahifah Madinah)</strong> yang menjamin hak kebebasan beragama &amp; keselamatan.</li>
+            <li><strong>Mendaulatkan Islam:</strong> Politik (al-Quran, hadis, ijma', qias), Sosial (persamaan taraf &amp; takwa), Ekonomi (haramkan monopoli/eksploitasi, sistem zakat).</li>
+            <li><strong>Berjihad:</strong> Jalan terakhir untuk mempertahankan diri, kebebasan dakwah &amp; golongan dizalimi; patuh <strong>adab perang</strong> (larang bunuh kanak-kanak, wanita, orang tua, sakit; rawat tawanan; jangan musnahkan bangunan/tanaman tanpa keperluan).</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="topic" data-keywords="khulafa rasyidin riddah iraq ahl al-ayyam basrah kufah al-qura khawarij mawali syam mesir utara afrika">
+        <summary>1.8 Masyarakat Islam Zaman Khulafa al-Rasyidin <span class="pill">Buku Teks</span></summary>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Gerakan al-Riddah (Khalifah Abu Bakar, 632M):</strong> Memerangi golongan murtad dan yang enggan membayar zakat selepas kewafatan Nabi SAW; menyelamatkan keutuhan umat Islam.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Wilayah</th><th>Perkembangan &amp; Golongan Masyarakat</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Iraq</strong></td>
+                  <td>
+                    • <strong>Ahl al-Ayyam</strong> (±12,000 peneroka awal zaman Umar; tokoh: al-Ashtar, Malik bin al-Harith, Hijr bin 'Adi, Yazid bin Qais) diberi kuasa mentadbir tanah &amp; cukai.<br>
+                    • Bandar tentera <strong>Basrah</strong> &amp; <strong>Kufah</strong> dibuka; isu elaun (250–300 dirham).<br>
+                    • Zaman Uthman: kuasa diambil alih puak Quraisy → pemberontakan → digelar <strong>al-Qura</strong> → sokong Ali di Perang Siffin → berpaling tadah menjadi <strong>al-Khawarij</strong>.<br>
+                    • Golongan bukan Arab (Parsi) dikenali sebagai <strong>mawali / ajam</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Syam</strong></td>
+                  <td>
+                    • Meliputi Syria, Palestin, Jordan, Lubnan; didiami Arab &amp; bukan Arab (Yahudi, Rom Kristian).<br>
+                    • Arab Badwi sejak abad ke-2M membina kerajaan <em>Hims, Petra, Palmyra</em>.<br>
+                    • Penduduk Syam memeluk Islam &amp; menyokong <strong>Muawiyah</strong> dalam Perang Siffin.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Mesir &amp; Utara Afrika</strong></td>
+                  <td>
+                    • Penduduk <strong>Qibti</strong> (Kristian sejak 381M; perbalahan mazhab &amp; cukai tinggi Rom membuka laluan Islam pada zaman <strong>Umar</strong>).<br>
+                    • Zaman <strong>Uthman (27H / 647M)</strong>: ekspedisi <strong>Abdullah bin Sa'ad</strong> ke barat Mesir hingga <strong>Cartagena (Tunisia)</strong>; Raja Gregory terbunuh di tangan <strong>Abdullah az-Zubayr</strong>; perjanjian damai &amp; <em>jizyah</em>.<br>
+                    • <strong>31H / 651M:</strong> ekspedisi ke <strong>Nubah</strong> (selatan Mesir); pertukaran dagangan sebelum akhirnya memeluk Islam.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: TREND STPM & TEKNIK ==================== -->
+    <section id="tab-past" class="tab-panel">
+      <div class="card">
+        <h2>Format Baharu STPM 940/2 (Kohort 2026)</h2>
+        <p class="muted">Berdasarkan Pemurnian Kurikulum STPM mulai 2025 / Kohort 2026 (Sejarah Islam 500–2000):</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bahagian</th><th>Bentuk Soalan</th><th>Bilangan</th><th>Markah</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bahagian A</strong></td><td>Soalan Berstruktur</td><td>5 soalan (<strong>Jawab semua</strong>)</td><td>5 × 4M = <strong>20M</strong></td></tr>
+              <tr><td><strong>Bahagian B</strong></td><td>Soalan Esei</td><td>3 soalan (<strong>Jawab 2 sahaja</strong>)</td><td>2 × 20M = <strong>40M</strong></td></tr>
+              <tr><td colspan="2"><strong>Tempoh: 1 jam 30 minit</strong></td><td><strong>Jumlah</strong></td><td><strong>60 markah (22%)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout ok">
+          <strong>Agihan Masa Disyorkan:</strong> Bahagian A (25–30 minit, ~5 minit/soalan) • Bahagian B (60 minit, ~30 minit/esei termasuk merangka isi).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Analisis Soalan Lepas STPM (Bab 1)</h2>
+        <p class="muted">Corak soalan sebenar &amp; percubaan STPM yang kerap diuji bagi topik Transformasi Masyarakat:</p>
+        <ul>
+          <li><strong>STPM 2013:</strong> <em>Bincangkan ciri-ciri kehidupan masyarakat Arab Jahiliah sebelum kerasulan Nabi Muhammad SAW.</em> (Fokus: sosial, agama/kepercayaan, ekonomi, politik).</li>
+          <li><strong>STPM 2015:</strong> <em>Sejauh manakah masyarakat Arab Jahiliah dianggap sebagai masyarakat yang tidak bertamadun?</em> (Wajib jawab <strong>dua hala</strong>: sisi negatif jahiliah + sisi pencapaian sedia ada spt perdagangan Hadari, syair/bahasa, kejuruteraan Empangan Ma'rib/Saba').</li>
+          <li><strong>STPM Ulangan 2018:</strong> <em>Terangkan konsep ummah yang telah dipraktikkan oleh Nabi Muhammad SAW di Madinah.</em> (Fokus: definisi ummah, penyatuan Muhajirin-Ansar, Piagam Madinah, ciri ummah).</li>
+          <li><strong>Tema Lazim Zaman Khulafa al-Rasyidin:</strong> <em>Bincangkan kemunculan golongan baharu dalam masyarakat Islam pada zaman Khulafa al-Rasyidin</em> (al-Riddah, Ahl al-Ayyam, al-Qura, al-Khawarij, Mawali).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Formula Jawapan Skor Tinggi (MPM)</h2>
+        <h3>1. Bahagian A (Struktur — 4 Markah)</h3>
+        <ul>
+          <li>Jika soalan guna kata tugas <strong>"Senaraikan empat..."</strong> → 4 fakta tepat sudah cukup (4 × 1M).</li>
+          <li>Jika soalan guna kata tugas <strong>"Nyatakan dua..."</strong> atau <strong>"Berikan dua perbezaan..."</strong> → Tulis <strong>2 Fakta + 2 Huraian ringkas</strong> (2 × 2M = 4M).</li>
+        </ul>
+        <h3>2. Bahagian B (Esei — 20 Markah)</h3>
+        <ul>
+          <li><strong>Pendahuluan (2–3M):</strong> Definisi istilah utama (cth: <em>Jahiliah</em> / <em>Ummah</em>), latar masa/tempat, dan penyataan tesis/pendirian.</li>
+          <li><strong>Isi (15M):</strong> Tulis <strong>5 perenggan isi</strong> (atau 4 isi yang sangat padat). Setiap perenggan mesti ada <strong>Fakta + Huraian + Contoh khusus + Penegasan/Kaitan soalan</strong>.</li>
+          <li><strong>Kesimpulan (2M):</strong> Rumusan keseluruhan + impak/transformasi jangka panjang (jangan masukkan fakta baharu).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KAD IMBAS ==================== -->
+    <section id="tab-cards" class="tab-panel">
+      <div class="card">
+        <h2>Kad Imbas Pantas (Bab 1)</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="muted" id="fcProgressText">Kad 1 / 20 • Dikuasai: 0</span>
+          <button class="btn sm" id="fcShuffleBtn">Kocok</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fcProgressBar"></div></div>
+
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="fc-side" id="fcSide">SOALAN / ISTILAH (Ketuk untuk pusing)</div>
+          <div class="fc-text" id="fcText">...</div>
+          <div class="fc-sub" id="fcSub"></div>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <button class="btn" onclick="prevCard()">← Sebelum</button>
+          <button class="btn ok" onclick="markCardKnown()">✓ Sudah Ingat</button>
+          <button class="btn primary" onclick="nextCard()">Seterusnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: UJIAN OLOK-OLOK ==================== -->
+    <section id="tab-mock" class="tab-panel">
+      <div class="subtabs">
+        <button class="subtab active" id="modeMcqBtn" onclick="switchMockMode('mcq')">Kuiz Pantas (12 MCQ)</button>
+        <button class="subtab" id="modePaperBtn" onclick="switchMockMode('paper')">Kertas Model STPM (60M)</button>
+      </div>
+
+      <!-- MODE A: KUIZ PANTAS MCQ -->
+      <div id="mock-mcq">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 style="margin:0;">Kuiz Semakan Fakta Bab 1</h2>
+            <span class="pill ok" id="mcqScorePill">Skor: 0 / 12</span>
+          </div>
+          <p class="muted">Uji ketepatan tarikh, tokoh, istilah, dan fakta peperiksaan.</p>
+          <div id="mcqContainer"></div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="resetMcq()">Ulang Kuiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: KERTAS MODEL STPM 940/2 -->
+      <div id="mock-paper" style="display:none;">
+        <div class="timer-bar">
+          <div>
+            <div class="muted">Pemasa Kertas 940/2 (1j 30m)</div>
+            <div class="timer-clock" id="examClock">01:30:00</div>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn sm primary" id="timerStartBtn" onclick="toggleTimer()">Mula</button>
+            <button class="btn sm" onclick="resetTimer()">Set Semula</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Bahagian A: Soalan Berstruktur (20 Markah)</h2>
+          <p class="muted"><em>Arahan: Jawab semua soalan.</em> (Soalan 1–3 daripada Praktis STPM buku teks; Soalan 4–5 gaya STPM Pemurnian Kurikulum).</p>
+          <div id="partAContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Bahagian B: Soalan Esei (40 Markah)</h2>
+          <p class="muted"><em>Arahan: Jawab dua soalan sahaja daripada tiga soalan di bawah.</em></p>
+          <div id="partBContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Kalkulator Anggaran Markah Kendiri</h2>
+          <p class="muted">Selepas menyemak jawapan anda dengan skema di atas, masukkan anggaran markah untuk melihat gred ramalan:</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+            <div>
+              <label class="muted">Bahagian A (/20)</label>
+              <input type="number" id="scoreA" min="0" max="20" value="0" class="search-input" style="min-height:42px;" oninput="calcTotal()" />
+            </div>
+            <div>
+              <label class="muted">Bahagian B (/40)</label>
+              <input type="number" id="scoreB" min="0" max="40" value="0" class="search-input" style="min-height:42px;" oninput="calcTotal()" />
+            </div>
+          </div>
+          <div class="callout ok" id="totalResult" style="margin-top:12px;">
+            Jumlah: <strong>0 / 60 (0%)</strong> — Gred Anggaran: <strong>-</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <button class="nav-btn active" onclick="switchTab('notes', this)">
+      <span class="ico">📖</span><span>Nota</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('past', this)">
+      <span class="ico">🎯</span><span>Trend STPM</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('cards', this)">
+      <span class="ico">🗂️</span><span>Kad Imbas</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('mock', this)">
+      <span class="ico">📝</span><span>Ujian</span>
+    </button>
+  </nav>
+
+  <script>
+    // ====== THEME TOGGLE ======
+    const themeBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('stpm_sej_theme') || 'light';
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙' : '☀️';
+      localStorage.setItem('stpm_sej_theme', isDark ? 'light' : 'dark');
+    });
+
+    // ====== TABS ======
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAllTopics(openState) {
+      document.querySelectorAll('details.topic').forEach(d => d.open = openState);
+    }
+
+    // ====== SEARCH NOTES ======
+    const searchInput = document.getElementById('noteSearch');
+    const clearSearch = document.getElementById('clearSearch');
+    function filterNotes() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('details.topic').forEach(d => {
+        const text = (d.textContent + ' ' + (d.dataset.keywords || '')).toLowerCase();
+        const match = !q || text.includes(q);
+        d.style.display = match ? '' : 'none';
+        if (q && match) d.open = true;
+      });
+    }
+    searchInput.addEventListener('input', filterNotes);
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; filterNotes(); });
+
+    // ====== FLASHCARDS ======
+    const flashcards = [
+      { q: "Maksud 'Jahiliah' menurut al-Alusi", a: "Tidak mengikut petunjuk ilmu & kebenaran serta mengikut hawa nafsu (jahil agama & akhlak, bukan jahil ilmu semata-mata)." },
+      { q: "Tempoh Zaman Jahiliah (Pendapat 3 Abad)", a: "300M – 610M (selepas keruntuhan Kerajaan Saba' / Empangan Ma'rib hingga turun wahyu)." },
+      { q: "Perang antara Suku Bakr dan Suku Taghlib", a: "Berlangsung selama 40 tahun akibat semangat assabiyyah dan berpunca daripada seekor unta." },
+      { q: "4 Pusat Ekonomi Masyarakat Hadari", a: "Makkah (perdagangan), Yaman (pelabuhan bebas), Taif (pertukangan), Madinah (pertanian)." },
+      { q: "Tokoh yang membawa Kaum Quraisy mendiami Makkah", a: "Qusay bin Kilab (Iqlab) pada awal abad ke-5 Masihi." },
+      { q: "5 Puak Masyhur Quraisy & Tokohnya", a: "Bani Hasyim (Nabi SAW), Bani Umayyah (Mu'awiyah), Bani Makhzum (Khalid al-Walid), Bani Taym (Abu Bakar), Bani 'Adi (Umar)." },
+      { q: "Nama asal Madinah & keluasan wadinya", a: "Yathrib; lembah/wadi subur seluas kira-kira 32 km persegi di antara Syam dan Makkah." },
+      { q: "Perang Bu'ath (619M)", a: "Peperangan antara Aus (dibantu Bani Nadhir & Bani Quraizah) menentang Khazraj; Aus menang tetapi Arab Madinah berpecah." },
+      { q: "3 Suku Yahudi Utama di Madinah", a: "Bani Qainuqa (Wadi Buthan, sekutu Khazraj), Bani Nadhir (Bukit al-Nadir, sekutu Aus), Bani Quraizah (Wadi Mahzur, sekutu Aus)." },
+      { q: "Markas usrah dakwah rahsia di Makkah", a: "Rumah al-Arqam bin Abi al-Arqam di Bukit Safa (apabila penganut Islam mencecah 30 orang)." },
+      { q: "Surah yang memerintahkan dakwah terang-terangan", a: "Surah al-Hijr ayat 94 (Nabi SAW berucap di Bukit Safa; ditentang Abu Lahab -> Surah al-Masad: 1)." },
+      { q: "Perjanjian Aqabah Pertama vs Kedua", a: "Pertama: 12 orang (10 Khazraj, 2 Aus) + Mus'ab bin Umair. Kedua: 73 orang (perjanjian peperangan) + 12 naqib (9 Khazraj, 3 Aus)." },
+      { q: "Tarikh Hijrah & ketibaan di Quba'", a: "Hijrah bermula 16 Julai 622M (Gua Thur, dipandu Abdullah bin Uraiqit); tiba di Quba' pada Isnin, 12 Rabiulawal 1H." },
+      { q: "Konsep Ummah", a: "Komuniti global umat Islam disatukan oleh akidah dan keimanan (bukan bangsa, warna kulit, atau geografi). Disebut 40 kali dalam al-Quran." },
+      { q: "Ketua Golongan Munafik di Madinah", a: "Abdullah bin Ubay bin Salul (rakan Bani Qainuqa', menarik diri dalam Perang Uhud, memihak Yahudi dalam Perang Khandak)." },
+      { q: "Maksud Ummah Wasatiyyah", a: "Ummah yang mengamalkan kesederhanaan, adil, tidak ekstrem, dan seimbang antara keperluan rohani dan jasmani." },
+      { q: "Gerakan al-Riddah (632M)", a: "Dilancarkan oleh Khalifah Abu Bakar as-Siddiq terhadap golongan murtad dan yang enggan membayar zakat." },
+      { q: "Siapakah Ahl al-Ayyam?", a: "±12,000 peneroka awal di Iraq (zaman Khalifah Umar) yang diberi kuasa mentadbir tanah dan cukai; tokoh: al-Ashtar, Malik bin al-Harith." },
+      { q: "Al-Qura & Al-Khawarij", a: "Pemberontak yang disingkir dari Kufah (al-Qura) menyokong Ali di Perang Siffin, kemudian berpaling tadah menjadi golongan al-Khawarij." },
+      { q: "Ekspedisi Utara Afrika (27H / 647M)", a: "Zaman Uthman: Abdullah bin Sa'ad mara ke Cartagena (Tunisia); Raja Gregory dibunuh oleh Abdullah az-Zubayr; diikuti ekspedisi ke Nubah (31H/651M)." }
+    ];
+
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let knownSet = new Set(JSON.parse(localStorage.getItem('stpm_fc_known') || '[]'));
+
+    function renderCard() {
+      const card = flashcards[fcIndex];
+      document.getElementById('fcSide').textContent = fcFlipped ? "JAWAPAN" : "SOALAN / ISTILAH (Ketuk untuk pusing)";
+      document.getElementById('fcText').textContent = fcFlipped ? card.a : card.q;
+      document.getElementById('fcSub').textContent = knownSet.has(fcIndex) ? "✓ Ditandakan sudah ingat" : "";
+      document.getElementById('fcProgressText').textContent = `Kad ${fcIndex + 1} / ${flashcards.length} • Dikuasai: ${knownSet.size}`;
+      document.getElementById('fcProgressBar').style.width = `${(knownSet.size / flashcards.length) * 100}%`;
+    }
+    function flipCard() { fcFlipped = !fcFlipped; renderCard(); }
+    function nextCard() { fcIndex = (fcIndex + 1) % flashcards.length; fcFlipped = false; renderCard(); }
+    function prevCard() { fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length; fcFlipped = false; renderCard(); }
+    function markCardKnown() {
+      knownSet.add(fcIndex);
+      localStorage.setItem('stpm_fc_known', JSON.stringify([...knownSet]));
+      nextCard();
+    }
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      fcIndex = Math.floor(Math.random() * flashcards.length);
+      fcFlipped = false;
+      renderCard();
+    });
+    renderCard();
+
+    // ====== MCQ QUIZ ======
+    const mcqs = [
+      {
+        q: "Menurut ulama al-Alusi, apakah maksud sebenar 'Jahiliah'?",
+        opts: ["Tidak tahu membaca dan menulis sahaja", "Tidak mengikut petunjuk ilmu dan kebenaran serta mengikut hawa nafsu", "Masyarakat yang hidup secara nomad di padang pasir", "Zaman sebelum berdirinya Kerajaan Saba'"],
+        ans: 1, exp: "Al-Alusi mentakrifkan Jahiliah sebagai tidak mengikut petunjuk ilmu & kebenaran serta bertindak mengikut hawa nafsu (jahil agama dan akhlak)."
+      },
+      {
+        q: "Dalam masyarakat Hadari, kota manakah yang berperanan sebagai pusat pertukangan?",
+        opts: ["Makkah", "Yaman", "Taif", "Madinah"],
+        ans: 2, exp: "Makkah = perdagangan, Yaman = pelabuhan bebas, Taif = pertukangan, Madinah = pertanian."
+      },
+      {
+        q: "Peperangan antara suku Bakr dan suku Taghlib selama 40 tahun berpunca daripada...",
+        opts: ["Perebutan kuasa di Kaabah", "Seekor unta", "Penawanan pedagang dari Syam", "Pecahnya Empangan Ma'rib"],
+        ans: 1, exp: "Perang 40 tahun antara suku Bakr dan Taghlib tercetus akibat semangat assabiyyah dan dendam berpunca daripada seekor unta."
+      },
+      {
+        q: "Tokoh manakah yang berasal daripada puak Bani Makhzum (cabang Bani Yaqzah)?",
+        opts: ["Abu Bakar as-Siddiq", "Umar al-Khattab", "Khalid bin al-Walid", "Mu'awiyah bin Abu Sufian"],
+        ans: 2, exp: "Khalid bin al-Walid (Bani Makhzum), Abu Bakar (Bani Taym), Umar (Bani 'Adi), Mu'awiyah (Bani Umayyah)."
+      },
+      {
+        q: "Dalam Perang Bu'ath (619M), suku Yahudi manakah yang memihak kepada kaum Aus?",
+        opts: ["Bani Qainuqa sahaja", "Bani Nadhir dan Bani Quraizah", "Bani Qainuqa dan Bani Nadhir", "Tiada suku Yahudi terlibat"],
+        ans: 1, exp: "Bani Nadhir dan Bani Quraizah membantu Kaum Aus menentang Kaum Khazraj, manakala Bani Qainuqa pernah memihak kepada Khazraj."
+      },
+      {
+        q: "Siapakah kanak-kanak pertama yang memeluk Islam menurut Ibnu Ishaq?",
+        opts: ["Zaid bin Harithah", "Ali bin Abi Talib", "Mus'ab bin Umair", "al-Zubair bin Awwam"],
+        ans: 1, exp: "Siti Khadijah (pertama), Ali bin Abi Talib (kanak-kanak, 10 tahun), Abu Bakar as-Siddiq (lelaki dewasa)."
+      },
+      {
+        q: "Berapakah bilangan naqib (ketua) yang dilantik selepas Perjanjian Aqabah Kedua?",
+        opts: ["6 orang", "10 orang", "12 orang (9 Khazraj, 3 Aus)", "73 orang"],
+        ans: 2, exp: "Daripada 73 orang yang berbai'ah dalam Aqabah Kedua, Nabi SAW melantik 12 naqib: 9 daripada Khazraj dan 3 daripada Aus."
+      },
+      {
+        q: "Bilakah Rasulullah SAW tiba di Quba' yang menandakan berakhirnya zaman Makkah?",
+        opts: ["16 Julai 622M", "Isnin, 12 Rabiulawal 1 Hijrah", "10 Muharram 1 Hijrah", "12 Zulhijjah 13 Kenabian"],
+        ans: 1, exp: "Hijrah bermula 16 Julai 622M, dan ketibaan di Quba' (5 km dari Madinah) ialah pada Isnin, 12 Rabiulawal 1H."
+      },
+      {
+        q: "Apakah gelaran bagi golongan bukan Arab (seperti orang Parsi) yang datang ke Iraq pada zaman Khulafa al-Rasyidin?",
+        opts: ["Ahl al-Ayyam", "Al-Qura", "Mawali / Ajam", "Ahli Suffah"],
+        ans: 2, exp: "Golongan bukan Arab dari Parsi dikenali sebagai mawali atau orang ajam."
+      },
+      {
+        q: "Apakah punca utama kemunculan golongan al-Khawarij?",
+        opts: ["Keengganan membayar zakat pada zaman Abu Bakar", "Golongan al-Qura yang berpaling tadah menentang Khalifah Ali selepas Perang Siffin", "Pemberontakan penduduk Nubah di selatan Mesir", "Ketidakpuasan hati penduduk Syam terhadap cukai Rom"],
+        ans: 1, exp: "Golongan al-Qura pada mulanya menyokong Saidina Ali menentang Muawiyah dalam Perang Siffin, tetapi kemudian berpaling tadah dan digelar al-Khawarij."
+      },
+      {
+        q: "Dalam ekspedisi ke barat Mesir (27H/647M), siapakah yang membunuh Raja Gregory di Cartagena (Tunisia)?",
+        opts: ["Abdullah bin Sa'ad", "Abdullah az-Zubayr", "Amru bin al-As", "Malik bin al-Harith"],
+        ans: 1, exp: "Ekspedisi dipimpin oleh Abdullah bin Sa'ad, manakala Raja Gregory terbunuh di tangan Abdullah az-Zubayr."
+      },
+      {
+        q: "Antara berikut, yang manakah BUKAN adab berperang dalam Islam?",
+        opts: ["Merawat musuh yang tercedera", "Memberi makan dan minum kepada tawanan", "Memusnahkan bangunan dan kebun musuh untuk melemahkan mereka", "Melarang pembunuhan wanita, kanak-kanak, orang tua dan orang sakit"],
+        ans: 2, exp: "Islam melarang memusnahkan bangunan, bandar, dan kebun tanpa keperluan serta melarang menyerang petani/ahli ibadat."
+      }
+    ];
+
+    let mcqScore = 0;
+    let mcqAnswered = new Set();
+
+    function renderMcq() {
+      const box = document.getElementById('mcqContainer');
+      box.innerHTML = '';
+      mcqs.forEach((item, idx) => {
+        const wrap = document.createElement('div');
+        wrap.style.marginTop = '14px';
+        wrap.style.paddingTop = '12px';
+        wrap.style.borderTop = '1px solid var(--border)';
+        wrap.innerHTML = `<p><strong>${idx + 1}. ${item.q}</strong></p>`;
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'mcq-opt';
+          btn.textContent = String.fromCharCode(65 + oIdx) + '. ' + opt;
+          btn.onclick = () => {
+            if (mcqAnswered.has(idx)) return;
+            mcqAnswered.add(idx);
+            const allBtns = wrap.querySelectorAll('.mcq-opt');
+            if (oIdx === item.ans) {
+              btn.classList.add('correct');
+              mcqScore++;
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.ans].classList.add('correct');
+            }
+            document.getElementById('mcqScorePill').textContent = `Skor: ${mcqScore} / ${mcqs.length}`;
+            const expEl = document.createElement('div');
+            expEl.className = 'callout';
+            expEl.innerHTML = `<strong>Penjelasan:</strong> ${item.exp}`;
+            wrap.appendChild(expEl);
+          };
+          wrap.appendChild(btn);
+        });
+        box.appendChild(wrap);
+      });
+    }
+    function resetMcq() {
+      mcqScore = 0;
+      mcqAnswered.clear();
+      document.getElementById('mcqScorePill').textContent = `Skor: 0 / ${mcqs.length}`;
+      renderMcq();
+    }
+    renderMcq();
+
+    // ====== KERTAS MODEL STPM (BAHAGIAN A & B) ======
+    const partA = [
+      {
+        q: "Nyatakan dua ciri utama masyarakat Arab Jahiliah sebelum kedatangan Islam. [4]",
+        tag: "Praktis STPM Buku Teks",
+        scheme: `<strong>Skema (2F + 2H = 4M):</strong>
+          <ul>
+            <li><strong>Tiada nabi dan kitab suci sebagai petunjuk (1M):</strong> Menyebabkan mereka tidak mengesakan Allah SWT dan hidup mengikut hawa nafsu / menyembah berhala (1M).</li>
+            <li><strong>Semangat assabiyyah yang kuat (1M):</strong> Kesetiaan melampau kepada kabilah mencetuskan permusuhan dan perang berpanjangan seperti Perang Bakr vs Taghlib selama 40 tahun (1M).</li>
+            <li><em>(Terima juga: keruntuhan akhlak spt menanam bayi perempuan hidup-hidup / buta huruf / memandang hina hamba).</em></li>
+          </ul>`
+      },
+      {
+        q: "Berikan dua perbezaan antara masyarakat Badwi dan masyarakat Hadari di Semenanjung Tanah Arab. [4]",
+        tag: "Praktis STPM Buku Teks",
+        scheme: `<strong>Skema (2 Pasang Perbezaan × 2M = 4M):</strong>
+          <ul>
+            <li><strong>Petempatan &amp; Kediaman (2M):</strong> Masyarakat Badwi tinggal di kawasan pedalaman secara berpindah-randah dalam khemah kulit binatang/kayu (1M), manakala masyarakat Hadari menetap secara tetap di kawasan kota seperti Makkah, Yaman, Taif dan Madinah (1M).</li>
+            <li><strong>Kegiatan Ekonomi (2M):</strong> Masyarakat Badwi bergantung pada penternakan binatang sebagai sumber utama (1M), manakala masyarakat Hadari menjalankan pertanian, perniagaan, dan pertukangan (1M).</li>
+          </ul>`
+      },
+      {
+        q: "Senaraikan empat sebab penentangan kaum Quraisy terhadap dakwah Nabi Muhammad SAW di Makkah. [4]",
+        tag: "Praktis STPM Buku Teks",
+        scheme: `<strong>Skema (4 Fakta × 1M = 4M):</strong>
+          <ol>
+            <li>Ingin mengekalkan kuasa dan pengaruh politik di Makkah (bimbang dikuasai Bani Hasyim).</li>
+            <li>Takut akan hari pembalasan (azab neraka akibat dosa zina, arak, riba).</li>
+            <li>Menolak konsep persamaan taraf sesama manusia dalam ajaran Islam (bertentangan dengan sistem tuan-hamba).</li>
+            <li>Ingin mempertahankan pusaka/tradisi nenek moyang serta ekonomi pembuatan dan penjualan patung berhala.</li>
+          </ol>`
+      },
+      {
+        q: "Jelaskan dua peranan suku Yahudi dalam mencetuskan perpecahan masyarakat Arab di Madinah sebelum hijrah. [4]",
+        tag: "Soalan Gaya STPM",
+        scheme: `<strong>Skema (2F + 2H = 4M):</strong>
+          <ul>
+            <li><strong>Melaga-lagakan Kaum Aus dan Khazraj (1M):</strong> Yahudi merancang memecahbelahkan bangsa Arab Madinah kerana tidak puas hati selepas Aus dan Khazraj menguasai Madinah dengan bantuan Kristian Syam (1M).</li>
+            <li><strong>Menyertai pakatan ketenteraan dalam Perang Bu'ath 619M (1M):</strong> Bani Nadhir dan Bani Quraizah bersekutu membantu Aus menentang Khazraj sehingga menyebabkan bangsa Arab Madinah berpecah dan Yahudi kembali berkuasa (1M).</li>
+          </ul>`
+      },
+      {
+        q: "Terangkan dua golongan baharu yang muncul dalam masyarakat Islam di Iraq pada zaman Khulafa al-Rasyidin. [4]",
+        tag: "Soalan Gaya STPM",
+        scheme: `<strong>Skema (2F + 2H = 4M):</strong>
+          <ul>
+            <li><strong>Golongan Ahl al-Ayyam (1M):</strong> Peneroka awal (±12,000 orang) pada zaman Khalifah Umar yang diberi kuasa mentadbir tanah dan memungut cukai di Iraq (1M).</li>
+            <li><strong>Golongan al-Qura / al-Khawarij (1M):</strong> Pemberontak yang disingkir dari Kufah pada zaman Uthman (al-Qura) yang menyokong Ali di Perang Siffin sebelum berpaling tadah menjadi al-Khawarij (1M).</li>
+            <li><em>(Terima juga: Golongan Mawali / Ajam — penduduk bukan Arab berketurunan Parsi yang datang ke Iraq).</em></li>
+          </ul>`
+      }
+    ];
+
+    const partB = [
+      {
+        q: "Sejauh manakah masyarakat Arab Jahiliah dianggap sebagai masyarakat yang tidak bertamadun? [20]",
+        tag: "Inspirasi STPM 2015",
+        scheme: `<strong>Rangka Skema 20 Markah (Jawapan Dua Hala):</strong>
+          <p><strong>Pendahuluan (2–3M):</strong> Definisi Jahiliah (bahasa: <em>jahila</em>; al-Alusi: jahil agama &amp; akhlak, mengikut hawa nafsu), tempoh (300M–610M), dan <strong>pendirian/tesis</strong>: memang benar sebahagian besar aspek menunjukkan ketiadaan tamadun (terutamanya akhlak &amp; akidah), namun terdapat juga unsur ketamadunan tertentu khususnya di Arab Selatan &amp; Hadari.</p>
+          <p><strong>Bahagian A — Bukti Tidak Bertamadun (3 Isi × 3M = 9M):</strong></p>
+          <ul>
+            <li><strong>Agama &amp; Kepercayaan:</strong> Menyembah berhala (±360 berhala di Kaabah spt Latta, Uzza, Manat, Hubal), animisme, tilik nasib, tiada kitab suci/rasul.</li>
+            <li><strong>Sosial &amp; Akhlak:</strong> Semangat <em>assabiyyah</em> melampau (Perang Bakr vs Taghlib 40 tahun), menanam anak perempuan hidup-hidup, penindasan hamba, arak, zina, judi.</li>
+            <li><strong>Politik Tidak Stabil:</strong> Berpuak-puak mengikut kabilah diketuai Sheikh tanpa kerajaan pusat yang tersusun di Arab Utara.</li>
+          </ul>
+          <p><strong>Bahagian B — Bukti Wujud Unsur Ketamadunan (2 Isi × 3M = 6M):</strong></p>
+          <ul>
+            <li><strong>Ekonomi &amp; Perdagangan Hadari:</strong> Makkah sebagai pusat perdagangan antarabangsa (laluan Syam–Yaman), Yaman sebagai pelabuhan bebas, Taif pusat pertukangan, Madinah pusat pertanian.</li>
+            <li><strong>Kejuruteraan &amp; Kesusasteraan:</strong> Kewujudan Empangan Ma'rib di Yaman (keajaiban kejuruteraan Kerajaan Saba') serta ketinggian mutu bahasa dan syair Arab (Pasar Ukaz).</li>
+          </ul>
+          <p><strong>Kesimpulan (2M):</strong> Secara keseluruhannya, Arab Jahiliah bukan kosong daripada pencapaian material, tetapi keruntuhan akidah dan akhlak menjadikan mereka digelar Jahiliah sebelum ditransformasikan oleh Islam.</p>`
+      },
+      {
+        q: "Huraikan proses pembinaan masyarakat Islam pertama di Makkah dan Madinah serta kepentingannya dalam pembentukan ummah Islam sejagat. [20]",
+        tag: "Praktis STPM Buku Teks",
+        scheme: `<strong>Rangka Skema 20 Markah:</strong>
+          <p><strong>Pendahuluan (2–3M):</strong> Konsep <em>Ummah</em> (disebut 40 kali dalam al-Quran; ikatan akidah tanpa mengira bangsa/warna kulit/geografi) dan peranan Nabi Muhammad SAW membina generasi Islam pertama di Makkah dan Madinah.</p>
+          <p><strong>Isi — Proses Pembinaan di Makkah &amp; Madinah (4–5 Isi × 3M = 15M):</strong></p>
+          <ul>
+            <li><strong>Dakwah Rahsia &amp; Terang-terangan di Makkah:</strong> Dakwah rahsia 3 tahun (Khadijah, Ali, Abu Bakar; markas Rumah al-Arqam di Bukit Safa) → dakwah terbuka (Surah al-Hijr: 94) walau ditentang Quraisy (pemulauan 3 tahun, hijrah ke Habsyah).</li>
+            <li><strong>Perjanjian Aqabah &amp; Hijrah ke Madinah:</strong> Aqabah 1 (12 orang, utus Mus'ab bin Umair) &amp; Aqabah 2 (73 orang, 12 naqib) → Hijrah 16 Julai 622M / tiba Quba' 12 Rabiulawal 1H.</li>
+            <li><strong>Pembinaan Masjid &amp; Penyatuan Muhajirin-Ansar:</strong> Masjid sebagai pusat ibadah, ilmu dan perlindungan <em>ahli Suffah</em>; mempersaudarakan Muhajirin dan Ansar menghapuskan semangat <em>assabiyyah</em>.</li>
+            <li><strong>Piagam Madinah (Sahifah Madinah):</strong> Menyatukan umat Islam dengan bukan Islam (Yahudi &amp; Arab musyrikin), menjamin kebebasan beragama dan keselamatan negara.</li>
+            <li><strong>Kepentingan kepada Ummah Sejagat:</strong> Melahirkan 7 ciri ummah unggul (beribadah, berilmu, <em>wasatiyyah</em>, <em>ukhuwwah</em>, toleransi beragama, mendaulatkan syariat politik/sosial/ekonomi, berjihad beradab) yang menjadi model tamadun Islam hingga ke Iraq, Syam, Mesir dan seluruh dunia.</li>
+          </ul>
+          <p><strong>Kesimpulan (2M):</strong> Pembinaan masyarakat di Makkah (asas akidah) dan Madinah (asas daulah) berjaya menukar masyarakat berpuak kepada ummah sejagat yang bersatu padu.</p>`
+      },
+      {
+        q: "Bincangkan perkembangan masyarakat Islam dan kemunculan golongan baharu pada zaman Khulafa al-Rasyidin. [20]",
+        tag: "Tema Lazim STPM",
+        scheme: `<strong>Rangka Skema 20 Markah:</strong>
+          <p><strong>Pendahuluan (2–3M):</strong> Selepas kewafatan Nabi Muhammad SAW (632M), perluasan wilayah Islam di bawah Khulafa al-Rasyidin ke Iraq, Syam, Mesir dan Utara Afrika melahirkan struktur masyarakat yang lebih luas dan pelbagai.</p>
+          <p><strong>Isi (5 Isi × 3M = 15M):</strong></p>
+          <ul>
+            <li><strong>Golongan al-Riddah (Zaman Abu Bakar, 632M):</strong> Golongan murtad dan enggan membayar zakat selepas kewafatan Nabi SAW; diperangi dalam Perang al-Riddah demi menyelamatkan keutuhan umat Islam.</li>
+            <li><strong>Golongan Ahl al-Ayyam di Iraq (Zaman Umar):</strong> ±12,000 peneroka awal (spt al-Ashtar, Malik bin al-Harith) yang mentadbir tanah/cukai Iraq; pembukaan bandar tentera Basrah &amp; Kufah.</li>
+            <li><strong>Golongan al-Qura &amp; al-Khawarij:</strong> Pemberontak yang disingkir dari Kufah pada zaman Uthman (al-Qura) yang menyokong Ali dalam Perang Siffin tetapi kemudian berpaling tadah menjadi al-Khawarij.</li>
+            <li><strong>Golongan Mawali (Ajam) &amp; Masyarakat Syam:</strong> Kehadiran orang bukan Arab (Parsi) di Iraq (mawali); di Syam pula masyarakat Arab Badwi (Hims, Petra, Palmyra), Yahudi dan Rom memeluk Islam serta menyokong Muawiyah.</li>
+            <li><strong>Masyarakat Islam di Mesir &amp; Utara Afrika:</strong> Penduduk Qibti menerima Islam akibat tekanan cukai Rom; zaman Uthman (27H/647M) Abdullah bin Sa'ad mara ke Cartagena (Tunisia), Raja Gregory dibunuh Abdullah az-Zubayr, perjanjian jizyah &amp; dakwah ke Nubah (31H/651M).</li>
+          </ul>
+          <p><strong>Kesimpulan (2M):</strong> Zaman Khulafa al-Rasyidin menyaksikan transformasi masyarakat Islam daripada Semenanjung Tanah Arab menjadi komuniti antarabangsa yang merangkumi bangsa Arab dan bukan Arab.</p>`
+      }
+    ];
+
+    function renderPaper() {
+      const aBox = document.getElementById('partAContainer');
+      aBox.innerHTML = partA.map((item, i) => `
+        <div style="padding:12px 0; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <strong>Soalan ${i + 1}</strong>
+            <span class="pill">${item.tag}</span>
+          </div>
+          <p>${item.q}</p>
+          <textarea class="answer-box" placeholder="Tulis jawapan ringkas anda di sini (4 markah)..."></textarea>
+          <div class="btn-row">
+            <button class="btn sm" onclick="toggleScheme('a-${i}')">Lihat Skema Pemarkahan</button>
+          </div>
+          <div class="scheme-box" id="scheme-a-${i}">${item.scheme}</div>
+        </div>
+      `).join('');
+
+      const bBox = document.getElementById('partBContainer');
+      bBox.innerHTML = partB.map((item, i) => `
+        <div style="padding:12px 0; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <strong>Soalan ${i + 1}</strong>
+            <span class="pill warn">${item.tag}</span>
+          </div>
+          <p>${item.q}</p>
+          <textarea class="answer-box" style="min-height:130px;" placeholder="Rangka pendahuluan, 5 isi (F+H+C), dan kesimpulan anda..."></textarea>
+          <div class="btn-row">
+            <button class="btn sm" onclick="toggleScheme('b-${i}')">Lihat Rangka Skema (20M)</button>
+          </div>
+          <div class="scheme-box" id="scheme-b-${i}">${item.scheme}</div>
+        </div>
+      `).join('');
+    }
+    function toggleScheme(id) {
+      document.getElementById('scheme-' + id).classList.toggle('open');
+    }
+    renderPaper();
+
+    function switchMockMode(mode) {
+      document.getElementById('mock-mcq').style.display = mode === 'mcq' ? 'block' : 'none';
+      document.getElementById('mock-paper').style.display = mode === 'paper' ? 'block' : 'none';
+      document.getElementById('modeMcqBtn').classList.toggle('active', mode === 'mcq');
+      document.getElementById('modePaperBtn').classList.toggle('active', mode === 'paper');
+    }
+
+    // ====== EXAM TIMER (90 MIN) ======
+    let timeLeft = 90 * 60;
+    let timerId = null;
+    function updateClock() {
+      const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+      const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('examClock').textContent = `${h}:${m}:${s}`;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = 'Sambung';
+      } else {
+        btn.textContent = 'Jeda';
+        timerId = setInterval(() => {
+          if (timeLeft > 0) { timeLeft--; updateClock(); }
+          else { clearInterval(timerId); timerId = null; btn.textContent = 'Tamat!'; }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      timeLeft = 90 * 60;
+      document.getElementById('timerStartBtn').textContent = 'Mula';
+      updateClock();
+    }
+
+    // ====== SELF SCORE CALCULATOR ======
+    function calcTotal() {
+      const a = Math.min(20, Math.max(0, Number(document.getElementById('scoreA').value) || 0));
+      const b = Math.min(40, Math.max(0, Number(document.getElementById('scoreB').value) || 0));
+      const tot = a + b;
+      const pct = Math.round((tot / 60) * 100);
+      let gred = 'F';
+      if (pct >= 80) gred = 'A (Cemerlang)';
+      else if (pct >= 70) gred = 'A-';
+      else if (pct >= 65) gred = 'B+';
+      else if (pct >= 60) gred = 'B';
+      else if (pct >= 55) gred = 'B-';
+      else if (pct >= 50) gred = 'C+';
+      else if (pct >= 45) gred = 'C (Lulus)';
+      else if (pct >= 40) gred = 'C-';
+      document.getElementById('totalResult').innerHTML = `Jumlah: <strong>${tot} / 60 (${pct}%)</strong> — Gred Anggaran: <strong>${gred}</strong>`;
+    }
+  </script>
+</body>
+</html>
